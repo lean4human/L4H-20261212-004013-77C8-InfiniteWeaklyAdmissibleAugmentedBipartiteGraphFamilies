@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004013-77C8-InfiniteWeaklyAdmissibleAugmentedBipartiteGraphFamilies",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every natural number $K$, does there exist a weakly admissible augmented bipartite graph with dimensions $m\\ge n\\ge2$ and at least $K$ two-edges that violates the original admissibility conditions?",
+          "title": "Weakly admissible augmented bipartite graphs with unbounded two-edge counts",
+          "value": "The question tests whether the new admissibility rules continue to allow graphs excluded by the original rules when the number of two-edges is arbitrarily large."
+        },
+        "zh": {
+          "statement": "对每个自然数 $K$，是否都存在一个规模为 $m\\ge n\\ge2$ 的弱容许增广二分图，它至少有 $K$ 条二边，并且违反原容许条件？",
+          "title": "二边数无界的弱容许增广二分图族",
+          "value": "本题检验当二边数任意增大时，弱容许条件能否持续容许原条件排除的增广二分图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Liqun Qi",
+          "Chunfeng Cui",
+          "Yi Xu"
+        ],
+        "locator": "Section Nine, Open Problem One, Infinite families with larger gaps, page thirty-two.",
+        "path": "README.md",
+        "prior_credit": "Qi, Cui, and Xu posed the existence question and verified the finite seed in Section Four. Disjoint copies of that seed give an affirmative answer to the existence question.",
+        "revision": "e2d3a34d0f18da209fb7e78649b226f5d5126aa7",
+        "sha256": "3d909b5e5f0f0781726d237481f06c222ed42daf9d5489849da31da8b4cd15e4"
+      },
+      "state": "preparing",
+      "target_digest": "16ab4d690aca2c0021a87726932e112dee32efe193d679a99483095f15d6d112"
+    }
+  }
 }
