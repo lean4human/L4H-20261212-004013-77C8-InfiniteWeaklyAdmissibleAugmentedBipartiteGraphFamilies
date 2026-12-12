@@ -1,0 +1,137 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every natural number $K$, does there exist a weakly admissible augmented bipartite graph with dimensions $m\\ge n\\ge2$ and at least $K$ two-edges that violates the original admissibility conditions?",
+      "id": "unbounded-family",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ K : ℕ, ∃ m n : ℕ,\n    let Cell := Fin m × Fin n\n    let TwoEdge := Cell × Cell\n    ∃ (one : Finset Cell) (two : Finset TwoEdge),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The row and column vertex sets are $[m]$ and $[n]$. A one-edge is a cell $(i,j)$. A two-edge consists of two distinct cells $(i,j)$ and $(k,\\ell)$, called its halves. It is nondegenerate when $i\\ne k$ and $j\\ne\\ell$. A cell is occupied if it is a one-edge or a half of a two-edge.",
+      "id": "cell-and-half",
+      "lean_fragment": "    let Cell := Fin m × Fin n\n    let TwoEdge := Cell × Cell\n    ∃ (one : Finset Cell) (two : Finset TwoEdge),\n      let halves : TwoEdge → Finset Cell := fun e => {e.1, e.2}\n      let rows : Finset Cell → Finset (Fin m) := fun A => A.image Prod.fst\n      let cols : Finset Cell → Finset (Fin n) := fun A => A.image Prod.snd\n      let nondegenerate : TwoEdge → Prop := fun e =>\n        e.1.1 ≠ e.2.1 ∧ e.1.2 ≠ e.2.2\n      let opposite : TwoEdge → Finset Cell := fun e =>\n        {(e.1.1, e.2.2), (e.2.1, e.1.2)}\n      let occupied : Cell → Prop := fun c => c ∈ one ∨ ∃ e ∈ two, c ∈ halves e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Simplicity. No half of a two-edge is a one-edge or a half of a different two-edge.",
+      "id": "simplicity",
+      "lean_fragment": "      let simplicity : Prop :=\n        (∀ e ∈ two, e.1 ≠ e.2 ∧ Disjoint (halves e) one) ∧\n        (∀ e ∈ two, ∀ f ∈ two, e ≠ f → Disjoint (halves e) (halves f))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Condition $\\mathrm{W1}$. The one-edge graph contains no $C_4$.",
+      "id": "weak-one",
+      "lean_fragment": "      let w1 : Prop :=\n        ∀ i k : Fin m, ∀ j l : Fin n, i ≠ k → j ≠ l →\n          ¬ ((i, j) ∈ one ∧ (i, l) ∈ one ∧ (k, j) ∈ one ∧ (k, l) ∈ one)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Condition $\\mathrm{W2}$. The dependency graph has the nondegenerate two-edges as vertices. There is an arc from $e$ to a distinct two-edge $f$ in this graph if both opposite cells of $e$ are occupied and at least one is a half of $f$. The opposite cells of $e=((i,j),(k,\\ell))$ are $(i,\\ell)$ and $(k,j)$. Every directed cycle must have length two and consist of a complementary pair, whose halves are exactly each other's opposite cells.",
+      "id": "dependency-arcs",
+      "lean_fragment": "      let dependency : TwoEdge → TwoEdge → Prop := fun e f =>\n        e ∈ two ∧ f ∈ two ∧ nondegenerate e ∧ nondegenerate f ∧ e ≠ f ∧\n        (∀ c ∈ opposite e, occupied c) ∧ ∃ c ∈ opposite e, c ∈ halves f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Condition $\\mathrm{W2}$. The dependency graph has the nondegenerate two-edges as vertices. There is an arc from $e$ to a distinct two-edge $f$ in this graph if both opposite cells of $e$ are occupied and at least one is a half of $f$. The opposite cells of $e=((i,j),(k,\\ell))$ are $(i,\\ell)$ and $(k,j)$. Every directed cycle must have length two and consist of a complementary pair, whose halves are exactly each other's opposite cells.",
+      "id": "weak-two",
+      "lean_fragment": "      let w2 : Prop :=\n        ∀ length : ℕ, 2 ≤ length → ∀ cycle : Fin length → TwoEdge,\n          Function.Injective cycle →\n          (∀ i : Fin length, dependency (cycle i) (cycle (finRotate length i))) →\n          length = 2 ∧\n          ∀ i : Fin length, halves (cycle (finRotate length i)) = opposite (cycle i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Condition $\\mathrm{W2}^{\\prime}$. The two opposite cells of a nondegenerate two-edge cannot both be one-edges.",
+      "id": "weak-two-prime",
+      "lean_fragment": "      let w2Prime : Prop :=\n        ∀ e ∈ two, nondegenerate e → ¬ (∀ c ∈ opposite e, c ∈ one)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Condition $\\mathrm{W3}$. For every vertex-disjoint pair consisting of a one-edge and a two-edge or of two two-edges, at least one cross cell is unoccupied. The cross cells pair a row of either edge with a column of the other.",
+      "id": "weak-three",
+      "lean_fragment": "      let w3 : Prop :=\n        (∀ c ∈ one, ∀ e ∈ two, vertexDisjoint {c} (halves e) →\n          ∃ q ∈ cross {c} (halves e), ¬ occupied q) ∧\n        (∀ e ∈ two, ∀ f ∈ two, vertexDisjoint (halves e) (halves f) →\n          ∃ q ∈ cross (halves e) (halves f), ¬ occupied q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Original Condition Two. A nondegenerate two-edge has both its opposite cells occupied.",
+      "id": "original-two",
+      "lean_fragment": "      let violatesOriginalTwo : Prop :=\n        ∃ e ∈ two, nondegenerate e ∧ (∀ c ∈ opposite e, occupied c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Original Condition Three. A two-edge $e$ and an occupied cell $(a,b)$ use disjoint row and column vertices, and all cells in row $a$ at the columns of $e$ and in column $b$ at the rows of $e$ are occupied.",
+      "id": "original-three",
+      "lean_fragment": "      let violatesOriginalThree : Prop :=\n        ∃ e ∈ two, ∃ c : Cell,\n          c.1 ∉ rows (halves e) ∧ c.2 ∉ cols (halves e) ∧ occupied c ∧\n          (∀ j ∈ cols (halves e), occupied (c.1, j)) ∧\n          (∀ i ∈ rows (halves e), occupied (i, c.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With the one-edge graph free of $C_4$ and simplicity in force, violation of the original conditions means at least one of the following occurs.\n\n- Original Condition Two. A nondegenerate two-edge has both its opposite cells occupied.\n- Original Condition Three. A two-edge $e$ and an occupied cell $(a,b)$ use disjoint row and column vertices, and all cells in row $a$ at the columns of $e$ and in column $b$ at the rows of $e$ are occupied.",
+      "id": "witness-conjunction",
+      "lean_fragment": "      2 ≤ n ∧ n ≤ m ∧ K ≤ two.card ∧ simplicity ∧ w1 ∧ w2 ∧ w2Prime ∧ w3 ∧\n        (violatesOriginalTwo ∨ violatesOriginalThree)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e2d3a34d0f18da209fb7e78649b226f5d5126aa7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses unbounded two-edge counts through a separate finite witness for every natural threshold. Each witness satisfies all weak conditions and violates at least one original condition.",
+      "credit": "Liqun Qi, Chunfeng Cui, and Yi Xu posed Open Problem One in Section Nine of the fourth preprint version. Their proof of Theorem Eleven and Remark Thirteen supply and check the finite starting example for the disjoint-copy argument.",
+      "motivation": "The weak admissibility rules allow finite graphs excluded by the original rules. The question asks whether this distinction persists when the number of two-edges can grow arbitrarily large.",
+      "statement": "For every natural number $K$, does there exist a weakly admissible augmented bipartite graph with dimensions $m\\ge n\\ge2$ and at least $K$ two-edges that violates the original admissibility conditions?",
+      "title": "Weakly admissible augmented bipartite graphs with unbounded two-edge counts"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个自然数下界分别要求一个有限见证，以表达二边数无界。每个见证都满足全部弱容许条件，并违反至少一项原条件。",
+      "credit": "Liqun Qi、Chunfeng Cui 和 Yi Xu 在第四版预印本第九节提出开放问题一。他们在定理十一的证明和评注十三中给出并验证了有限例子，为取互不相交副本的论证提供起点。",
+      "motivation": "弱容许条件允许某些原容许条件排除的有限图。本题考察当二边数能任意增大时，这种区别是否仍然存在。",
+      "statement": "对每个自然数 $K$，是否都存在一个规模为 $m\\ge n\\ge2$ 的弱容许增广二分图，它至少有 $K$ 条二边，并且违反原容许条件？",
+      "title": "二边数无界的弱容许增广二分图族"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004013-77C8-InfiniteWeaklyAdmissibleAugmentedBipartiteGraphFamilies",
+  "review_scope": {
+    "boundary_cases": "The natural threshold may be zero. A witness still needs an original-condition violation. A two-edge may share a row or a column between its two distinct halves. Directed dependency cycles start at length two because the arc relation excludes loops.",
+    "correspondence": {
+      "conclusion": "Each target witness reaches the given lower bound on its two-edge count and triggers either the original opposite-cell prohibition or the original occupied-cell pattern.",
+      "correspondence": "Every growing family supplies witnesses for all natural thresholds. Conversely, choosing each next witness above the previous count produces infinitely many graphs with strictly increasing counts.",
+      "definitions": "Section Two supplies the one-edge and two-edge sets, simplicity, occupancy, complementarity, dependency, and cross cells. Remark Thirteen gives the occupied-cell configuration for original Condition Three.",
+      "hypotheses": "Each witness meets the dimension bounds from Section One and all the weak conditions from Section Two. Simplicity is imposed on the same pair of edge sets throughout.",
+      "reviewer": "site-review-tqAm7uMU8IGUYwM8dkBYQP-sDSYDMt8Nlwm6iBO_WSg",
+      "scope": "The existence sentence refers to weak admissibility. Limitedness is a separate requirement in Section Two. The asymptotic comparison later in the paragraph motivates the question and supplies no quantitative condition on a witness.",
+      "source_statement": "Section Nine, Open Problem One, page thirty-two asks for an infinite family of weakly admissible constructions violating the original conditions with a growing number of two-edges."
+    },
+    "dependencies": "The target uses Mathlib for finite indices, finite sets and cyclic permutation. Its graph predicates are defined inside the proposition. Source correspondence uses Sections One, Two, Four and Nine of the fixed preprint.",
+    "domains": "The row and column vertices are two finite index sets, and cells pair one vertex of each. One-edges form a finite set of cells. Simplicity makes the ordered representative of a two-edge interchangeable with an unordered pair of distinct halves.",
+    "nonvacuity": "Theorem Eleven verifies a finite weakly admissible seed with two two-edges. Remark Thirteen identifies the original Condition Three violation. The recorded disjoint-copy argument uses that seed to realize arbitrarily large counts.",
+    "preparer": "site-publication-e2d3a34d0f18da209fb7e78649b226f5d5126aa7",
+    "reviewer": "site-review-tqAm7uMU8IGUYwM8dkBYQP-sDSYDMt8Nlwm6iBO_WSg",
+    "source_sha256": "3d909b5e5f0f0781726d237481f06c222ed42daf9d5489849da31da8b4cd15e4",
+    "target_digest": "16ab4d690aca2c0021a87726932e112dee32efe193d679a99483095f15d6d112"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Liqun Qi",
+      "Chunfeng Cui",
+      "Yi Xu"
+    ],
+    "locator": "Section Nine, Open Problem One, Infinite families with larger gaps, page thirty-two.",
+    "path": "README.md",
+    "prior_credit": "Qi, Cui, and Xu posed the existence question and verified the finite seed in Section Four. Disjoint copies of that seed give an affirmative answer to the existence question.",
+    "revision": "e2d3a34d0f18da209fb7e78649b226f5d5126aa7",
+    "sha256": "3d909b5e5f0f0781726d237481f06c222ed42daf9d5489849da31da8b4cd15e4"
+  },
+  "source_digest": "3d909b5e5f0f0781726d237481f06c222ed42daf9d5489849da31da8b4cd15e4",
+  "sources": {
+    "README.md": {
+      "sha256": "3d909b5e5f0f0781726d237481f06c222ed42daf9d5489849da31da8b4cd15e4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ K : ℕ, ∃ m n : ℕ,\n    let Cell := Fin m × Fin n\n    let TwoEdge := Cell × Cell\n    ∃ (one : Finset Cell) (two : Finset TwoEdge),\n      let halves : TwoEdge → Finset Cell := fun e => {e.1, e.2}\n      let rows : Finset Cell → Finset (Fin m) := fun A => A.image Prod.fst\n      let cols : Finset Cell → Finset (Fin n) := fun A => A.image Prod.snd\n      let nondegenerate : TwoEdge → Prop := fun e =>\n        e.1.1 ≠ e.2.1 ∧ e.1.2 ≠ e.2.2\n      let opposite : TwoEdge → Finset Cell := fun e =>\n        {(e.1.1, e.2.2), (e.2.1, e.1.2)}\n      let occupied : Cell → Prop := fun c => c ∈ one ∨ ∃ e ∈ two, c ∈ halves e\n      let cross : Finset Cell → Finset Cell → Finset Cell := fun A B =>\n        (rows A).product (cols B) ∪ (rows B).product (cols A)\n      let vertexDisjoint : Finset Cell → Finset Cell → Prop := fun A B =>\n        Disjoint (rows A) (rows B) ∧ Disjoint (cols A) (cols B)\n      let dependency : TwoEdge → TwoEdge → Prop := fun e f =>\n        e ∈ two ∧ f ∈ two ∧ nondegenerate e ∧ nondegenerate f ∧ e ≠ f ∧\n        (∀ c ∈ opposite e, occupied c) ∧ ∃ c ∈ opposite e, c ∈ halves f\n      let simplicity : Prop :=\n        (∀ e ∈ two, e.1 ≠ e.2 ∧ Disjoint (halves e) one) ∧\n        (∀ e ∈ two, ∀ f ∈ two, e ≠ f → Disjoint (halves e) (halves f))\n      let w1 : Prop :=\n        ∀ i k : Fin m, ∀ j l : Fin n, i ≠ k → j ≠ l →\n          ¬ ((i, j) ∈ one ∧ (i, l) ∈ one ∧ (k, j) ∈ one ∧ (k, l) ∈ one)\n      let w2 : Prop :=\n        ∀ length : ℕ, 2 ≤ length → ∀ cycle : Fin length → TwoEdge,\n          Function.Injective cycle →\n          (∀ i : Fin length, dependency (cycle i) (cycle (finRotate length i))) →\n          length = 2 ∧\n          ∀ i : Fin length, halves (cycle (finRotate length i)) = opposite (cycle i)\n      let w2Prime : Prop :=\n        ∀ e ∈ two, nondegenerate e → ¬ (∀ c ∈ opposite e, c ∈ one)\n      let w3 : Prop :=\n        (∀ c ∈ one, ∀ e ∈ two, vertexDisjoint {c} (halves e) →\n          ∃ q ∈ cross {c} (halves e), ¬ occupied q) ∧\n        (∀ e ∈ two, ∀ f ∈ two, vertexDisjoint (halves e) (halves f) →\n          ∃ q ∈ cross (halves e) (halves f), ¬ occupied q)\n      let violatesOriginalTwo : Prop :=\n        ∃ e ∈ two, nondegenerate e ∧ (∀ c ∈ opposite e, occupied c)\n      let violatesOriginalThree : Prop :=\n        ∃ e ∈ two, ∃ c : Cell,\n          c.1 ∉ rows (halves e) ∧ c.2 ∉ cols (halves e) ∧ occupied c ∧\n          (∀ j ∈ cols (halves e), occupied (c.1, j)) ∧\n          (∀ i ∈ rows (halves e), occupied (i, c.2))\n      2 ≤ n ∧ n ≤ m ∧ K ≤ two.card ∧ simplicity ∧ w1 ∧ w2 ∧ w2Prime ∧ w3 ∧\n        (violatesOriginalTwo ∨ violatesOriginalThree)\n",
+    "state": "preparing",
+    "target_digest": "16ab4d690aca2c0021a87726932e112dee32efe193d679a99483095f15d6d112"
+  },
+  "target_id": "proposition"
+}
