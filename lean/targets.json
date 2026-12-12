@@ -24,6 +24,30 @@
           "value": "本题检验当二边数任意增大时，弱容许条件能否持续容许原条件排除的增广二分图。"
         }
       },
+      "review": {
+        "boundary_cases": "The natural threshold may be zero. A witness still needs an original-condition violation. A two-edge may share a row or a column between its two distinct halves. Directed dependency cycles start at length two because the arc relation excludes loops.",
+        "correspondence": {
+          "conclusion": "Each target witness reaches the given lower bound on its two-edge count and triggers either the original opposite-cell prohibition or the original occupied-cell pattern.",
+          "correspondence": "Every growing family supplies witnesses for all natural thresholds. Conversely, choosing each next witness above the previous count produces infinitely many graphs with strictly increasing counts.",
+          "definitions": "Section Two supplies the one-edge and two-edge sets, simplicity, occupancy, complementarity, dependency, and cross cells. Remark Thirteen gives the occupied-cell configuration for original Condition Three.",
+          "hypotheses": "Each witness meets the dimension bounds from Section One and all the weak conditions from Section Two. Simplicity is imposed on the same pair of edge sets throughout.",
+          "reviewer": "site-review-tqAm7uMU8IGUYwM8dkBYQP-sDSYDMt8Nlwm6iBO_WSg",
+          "scope": "The existence sentence refers to weak admissibility. Limitedness is a separate requirement in Section Two. The asymptotic comparison later in the paragraph motivates the question and supplies no quantitative condition on a witness.",
+          "source_statement": "Section Nine, Open Problem One, page thirty-two asks for an infinite family of weakly admissible constructions violating the original conditions with a growing number of two-edges."
+        },
+        "dependencies": "The target uses Mathlib for finite indices, finite sets and cyclic permutation. Its graph predicates are defined inside the proposition. Source correspondence uses Sections One, Two, Four and Nine of the fixed preprint.",
+        "domains": "The row and column vertices are two finite index sets, and cells pair one vertex of each. One-edges form a finite set of cells. Simplicity makes the ordered representative of a two-edge interchangeable with an unordered pair of distinct halves.",
+        "evidence": {
+          "audit_sha256": "04bae03dac213726203a355fef8ea2d920ec4589cf9e05d6485d937dfa3b0c16",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4cf2d7db833cefe90b9c69bbf675ed3137259744dea9e59af1ddbc6d03498dd8"
+        },
+        "nonvacuity": "Theorem Eleven verifies a finite weakly admissible seed with two two-edges. Remark Thirteen identifies the original Condition Three violation. The recorded disjoint-copy argument uses that seed to realize arbitrarily large counts.",
+        "preparer": "site-publication-e2d3a34d0f18da209fb7e78649b226f5d5126aa7",
+        "reviewer": "site-review-tqAm7uMU8IGUYwM8dkBYQP-sDSYDMt8Nlwm6iBO_WSg",
+        "source_sha256": "3d909b5e5f0f0781726d237481f06c222ed42daf9d5489849da31da8b4cd15e4",
+        "target_digest": "16ab4d690aca2c0021a87726932e112dee32efe193d679a99483095f15d6d112"
+      },
       "source": {
         "authors": [
           "Liqun Qi",
@@ -36,7 +60,7 @@
         "revision": "e2d3a34d0f18da209fb7e78649b226f5d5126aa7",
         "sha256": "3d909b5e5f0f0781726d237481f06c222ed42daf9d5489849da31da8b4cd15e4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "16ab4d690aca2c0021a87726932e112dee32efe193d679a99483095f15d6d112"
     }
   }
